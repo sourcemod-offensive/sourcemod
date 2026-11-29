@@ -91,7 +91,7 @@
 			// mov     byte ptr [esi+0A0h], 0
 			"InfoChanged"
 			{
-				"windows"	"148"
+				"windows"	"140"
 			}
 		}
 	}
