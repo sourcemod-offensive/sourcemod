@@ -57,6 +57,8 @@ SH_DECL_MANUALHOOK2_void(PlayerRunCmdHook, 0, 0, 0, CUserCmd *, IMoveHelper *);
 SH_DECL_HOOK2(IBaseFileSystem, FileExists, SH_NOATTRIB, 0, bool, const char*, const char *);
 #if (SOURCE_ENGINE >= SE_ALIENSWARM || SOURCE_ENGINE == SE_LEFT4DEAD || SOURCE_ENGINE == SE_LEFT4DEAD2)
 SH_DECL_HOOK3(INetChannel, SendFile, SH_NOATTRIB, 0, bool, const char *, unsigned int, bool);
+#elif SOURCE_ENGINE == SE_CSSO
+SH_DECL_HOOK3(INetChannel, SendFile, SH_NOATTRIB, 0, bool, const char *, const char *, unsigned int);
 #else
 SH_DECL_HOOK2(INetChannel, SendFile, SH_NOATTRIB, 0, bool, const char *, unsigned int);
 #endif
@@ -543,6 +545,8 @@ void CHookManager::ProcessPacket_Post(struct netpacket_s* packet, bool bHasHeade
 
 #if (SOURCE_ENGINE >= SE_ALIENSWARM || SOURCE_ENGINE == SE_LEFT4DEAD || SOURCE_ENGINE == SE_LEFT4DEAD2)
 bool CHookManager::SendFile(const char *filename, unsigned int transferID, bool isReplayDemo)
+#elif SOURCE_ENGINE == SE_CSSO
+bool CHookManager::SendFile(const char *filename, const char *unk, unsigned int transferID)
 #else
 bool CHookManager::SendFile(const char *filename, unsigned int transferID)
 #endif
@@ -575,6 +579,8 @@ bool CHookManager::SendFile(const char *filename, unsigned int transferID)
 		/* Mimic the Engine. */
 #if (SOURCE_ENGINE >= SE_ALIENSWARM || SOURCE_ENGINE == SE_LEFT4DEAD || SOURCE_ENGINE == SE_LEFT4DEAD2)
 		pNetChannel->DenyFile(filename, transferID, isReplayDemo);
+#elif SOURCE_ENGINE == SE_CSSO
+		pNetChannel->DenyFile(filename, unk, transferID);
 #else
 		pNetChannel->DenyFile(filename, transferID);
 #endif

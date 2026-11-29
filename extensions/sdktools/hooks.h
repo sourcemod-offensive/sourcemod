@@ -58,6 +58,8 @@ public: /* NetChannel/Related Hooks */
 	bool FileExists(const char *filename, const char *pathID);
 #if (SOURCE_ENGINE >= SE_ALIENSWARM || SOURCE_ENGINE == SE_LEFT4DEAD || SOURCE_ENGINE == SE_LEFT4DEAD2)
 	bool SendFile(const char *filename, unsigned int transferID, bool isReplayDemo);
+#elif SOURCE_ENGINE == SE_CSSO
+	bool SendFile(const char *filename, const char *unk, unsigned int transferID);
 #else
 	bool SendFile(const char *filename, unsigned int transferID);
 #endif
